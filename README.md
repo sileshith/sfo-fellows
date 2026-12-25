@@ -24,21 +24,21 @@ Transit is excluded from E+D.
 
 ## Screenshots
 
-Pending files (add before linking):
+![Executive Overview](docs/screenshots/executive-overview.png)
 
-- `docs/screenshots/executive-overview.png`
-- `docs/screenshots/terminal-mix.png`
-- `docs/screenshots/forecast-backtest.png`
+![Terminal and Segment Mix](docs/screenshots/terminal-mix.png)
+
+![Data Quality and Forecast](docs/screenshots/forecast-backtest.png)
 
 ## Links
 
-Tableau Public: [paste Tableau Public URL here]
+Tableau Public: [sfo-fellows](https://public.tableau.com/app/profile/sileshi.hirpa1285/viz/sfo-fellows/DataQualityandForecast?publish=yes)
 
 ## Workbook and Notebook
 
 Open `tableau/sfo-fellows.twbx` in Tableau. Extracts are in `extracts/`.
 
-Full end-to-end analysis notebook: `notebooks/SFO_Passenger_Operations_End_to_End.ipynb`
+Full end-to-end analysis notebook: [notebooks/SFO_Passenger_Operations_End_to_End.ipynb](notebooks/SFO_Passenger_Operations_End_to_End.ipynb)
 
 The notebook covers data preparation, validation, KPI construction, terminal and segment analysis, and the SARIMA backtest using current reproducible practices for airport operations analytics.
 
