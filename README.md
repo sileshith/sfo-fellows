@@ -1,20 +1,47 @@
 # SFO Fellows
 
-A three-view Tableau dashboard of SFO monthly airline-reported passenger data, terminal mix, data quality and forecast backtesting.
+Three-view Tableau dashboard of SFO monthly airline-reported passenger traffic, terminal mix, data quality, and forecast backtesting. Built for operations analytics roles that need clear recovery tracking, segment mix, and validated forecasting.
+
+## Executive Summary
+
+August 2026 enplaned plus deplaned passengers reached 5,007,942, up 4.0% from the same month in 2025 and equal to 87.3% of August 2019. Trailing twelve-month volume stands at 55.1 million. Transit is tracked separately and is not added into the E+D total. The dashboard shows the long-term recovery path, terminal composition, and a held-out SARIMA forecast that beat a seasonal-naive baseline on 2025 data.
 
 ## Views
-- Executive Overview: passenger trend, recovery and latest-month KPIs.
-- Terminal and Segment Mix: terminal shares and domestic versus international traffic.
-- Data Quality and Forecast: validation checks and a held-out 2025 SARIMA backtest.
 
-## August 2026
-E+D: 5,007,942; same-month growth: +4.0%; recovery versus August 2019: 87.3%; trailing 12 months: 55.1M. Transit is excluded from E+D.
+- Executive Overview: latest-month KPIs, full trend with 2019 average reference, and recovery bars versus the same month in 2019.
+- Terminal and Segment Mix: five-year terminal composition and domestic versus international comparison.
+- Data Quality and Forecast: ten automated checks and a shaded 80% prediction interval on the held-out 2025 backtest.
 
-## Executive Overview screenshot
-[Screenshot placeholder]
+## August 2026 Highlights
 
-## Workbook
+E+D: 5,007,942  
+Same-month growth: +4.0%  
+Recovery versus August 2019: 87.3%  
+Trailing 12 months: 55.1M  
+International share: 27.9%
+
+Transit is excluded from E+D.
+
+## Screenshots
+
+![Executive Overview](docs/screenshots/executive-overview.png)
+
+![Terminal Mix](docs/screenshots/terminal-mix.png)
+
+![Forecast Backtest](docs/screenshots/forecast-backtest.png)
+
+## Links
+
+Tableau Public: [add your published URL here]
+
+## Workbook and Notebook
+
 Open `tableau/sfo-fellows.twbx` in Tableau. Extracts are in `extracts/`.
 
+Full end-to-end analysis notebook: `notebooks/SFO_Passenger_Operations_End_to_End.ipynb`
+
+The notebook covers data preparation, validation, KPI construction, terminal and segment analysis, and the SARIMA backtest using current reproducible practices for airport operations analytics.
+
 ## Status
-The 80% interval is shown as a shaded band. The Month filter is linked across the three views. Validation checks use the pipeline's data_quality.csv.
+
+Month filter is linked across the three views. Validation checks use the pipeline’s data_quality.csv. The 80% interval is shown as a shaded band.
