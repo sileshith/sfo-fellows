@@ -1,0 +1,12 @@
+check,rows_affected,status,detail
+Unparseable month,0,PASS,activity_period not in YYYYMM form
+Missing or non-numeric passenger_count,0,PASS,"set aside, not imputed"
+Negative passenger_count,0,PASS,should never occur
+Rows sharing every descriptive field,0,PASS,"summed in all aggregates (treated as separate reports, not duplicates)"
+IATA code used by more than one airline name,8,REVIEW,"Codes: AZ, CP, FI, MQ, MX, QK, UA, XP. Use airline names, not codes, for trends"
+Landings: negative or missing landing_count,0,PASS,
+Passenger landings spike,1,REVIEW,"Jul 2023: 19,307 landings, 1.34x neighbouring months, no matching passenger rise"
+Passenger landings spike,1,REVIEW,"Feb 2025: 12,885 landings, 0.82x neighbouring months, no matching passenger rise"
+Terminal totals equal airport E+D,0,PASS,Aug 2026
+2026-08 Enplaned + Deplaned vs SFO report,0,PASS,difference 0
+2026-08 Airport total (transit counted twice) vs SFO report,0,PASS,difference 0

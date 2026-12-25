@@ -1,0 +1,31 @@
+split,horizon,model,n,MAE,WAPE_pct,bias,coverage_80_pct
+holdout,1,Holt-Winters damped,8.0,90176.784,1.944,58135.839,87.5
+holdout,1,Last year x 3-month growth (baseline),8.0,118915.355,2.564,-17197.756,
+holdout,1,"SARIMA(0,1,1)(0,1,1)12",8.0,73806.579,1.591,27714.486,100.0
+holdout,1,"SARIMA(1,1,1)(0,1,1)12",8.0,77520.225,1.671,26678.657,87.5
+holdout,1,Seasonal naive (baseline),8.0,103524.75,2.232,-97575.25,
+holdout,3,Holt-Winters damped,8.0,95709.061,2.064,68755.5,87.5
+holdout,3,Last year x 3-month growth (baseline),8.0,96471.715,2.08,-14308.837,
+holdout,3,"SARIMA(0,1,1)(0,1,1)12",8.0,105308.88,2.271,33899.202,100.0
+holdout,3,"SARIMA(1,1,1)(0,1,1)12",8.0,101083.696,2.18,35323.155,100.0
+holdout,3,Seasonal naive (baseline),8.0,103524.75,2.232,-97575.25,
+test,1,Holt-Winters damped,12.0,131902.663,2.912,24886.634,75.0
+test,1,Last year x 3-month growth (baseline),12.0,157170.636,3.47,51431.739,
+test,1,"SARIMA(0,1,1)(0,1,1)12",12.0,104220.002,2.301,20548.988,75.0
+test,1,"SARIMA(1,1,1)(0,1,1)12",12.0,107990.416,2.384,22430.484,75.0
+test,1,Seasonal naive (baseline),12.0,198879.083,4.39,-185471.083,
+test,3,Holt-Winters damped,12.0,193002.686,4.261,55748.68,58.333
+test,3,Last year x 3-month growth (baseline),12.0,158593.349,3.501,71095.905,
+test,3,"SARIMA(0,1,1)(0,1,1)12",12.0,156762.179,3.461,24920.653,83.333
+test,3,"SARIMA(1,1,1)(0,1,1)12",12.0,165757.41,3.659,26724.85,83.333
+test,3,Seasonal naive (baseline),12.0,198879.083,4.39,-185471.083,
+validation,1,Holt-Winters damped,12.0,107667.715,2.478,-22744.495,58.333
+validation,1,Last year x 3-month growth (baseline),12.0,122844.157,2.828,26931.123,
+validation,1,"SARIMA(0,1,1)(0,1,1)12",12.0,111349.97,2.563,-32797.6,75.0
+validation,1,"SARIMA(1,1,1)(0,1,1)12",12.0,111984.849,2.578,-31043.397,66.667
+validation,1,Seasonal naive (baseline),12.0,175590.667,4.042,-172571.667,
+validation,3,Holt-Winters damped,12.0,163596.655,3.766,-13949.977,50.0
+validation,3,Last year x 3-month growth (baseline),12.0,200465.324,4.614,95182.585,
+validation,3,"SARIMA(0,1,1)(0,1,1)12",12.0,141279.98,3.252,-44022.469,75.0
+validation,3,"SARIMA(1,1,1)(0,1,1)12",12.0,142877.339,3.289,-40369.251,75.0
+validation,3,Seasonal naive (baseline),12.0,175590.667,4.042,-172571.667,

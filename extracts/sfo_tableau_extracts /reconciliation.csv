@@ -1,0 +1,4 @@
+month,measure,sfo_report,computed,difference,status
+2026-08,Enplaned + Deplaned,5007942.0,5007942,0.0,MATCH
+2026-08,Airport total (transit counted twice),5033894.0,5033894,0.0,MATCH
+2026-08,All activity rows summed (transit once),,5020918,,EXPLAINED

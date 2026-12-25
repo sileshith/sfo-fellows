@@ -1,0 +1,41 @@
+check_name,count,severity,status,description,last_run_utc
+passengers: valid observation months,0,REQUIRED,PASS,Require YYYYMM and a valid calendar month,20261218T123526538943Z
+passengers: valid passenger_count,0,REQUIRED,PASS,Nonnegative integer required; no coercion or row removal,20261218T123526538943Z
+passengers: unique source record IDs,0,REQUIRED,PASS,Source IDs preserve ingestion lineage,20261218T123526538943Z
+passengers: complete month coverage,0,REQUIRED,PASS,Missing months are not zero traffic,20261218T123526538943Z
+landings: valid observation months,0,REQUIRED,PASS,Require YYYYMM and a valid calendar month,20261218T123526538943Z
+landings: valid landing_count,0,REQUIRED,PASS,Nonnegative integer required; no coercion or row removal,20261218T123526538943Z
+landings: valid total_landed_weight,0,REQUIRED,PASS,Nonnegative integer required; no coercion or row removal,20261218T123526538943Z
+landings: unique source record IDs,0,REQUIRED,PASS,Source IDs preserve ingestion lineage,20261218T123526538943Z
+landings: complete month coverage,0,REQUIRED,PASS,Missing months are not zero traffic,20261218T123526538943Z
+Passenger activity domain,0,REQUIRED,PASS,"Unknown labels are a required failure, never mapped to Transit",20261218T123526538943Z
+Passenger geography consistency,0,REQUIRED,PASS,Validate geography labels including nulls,20261218T123526538943Z
+Landing aircraft domain,0,REQUIRED,PASS,Unknown aircraft types require review before load,20261218T123526538943Z
+Source month alignment,0,REQUIRED,PASS,Both sources must cover the same month set,20261218T123526538943Z
+passengers: required airline names,0,REQUIRED,PASS,Both airline roles must be represented,20261218T123526538943Z
+landings: required airline names,0,REQUIRED,PASS,Both airline roles must be represented,20261218T123526538943Z
+Passenger full-grain repeated rows,0,REVIEW,PASS,All source dimensions included; no records deduplicated,20261218T123526538943Z
+Landing full-grain repeat groups,395,REVIEW,REVIEW,Retain all source rows. Cause and correction remain unconfirmed.,20261218T123526538943Z
+Missing operating IATA code,313,REVIEW,REVIEW,"Included by source name/code identity, not removed",20261218T123526538943Z
+Multiple source names per IATA code,8,REVIEW,REVIEW,Do not merge source names or assert legal continuity,20261218T123526538943Z
+Other or unknown terminal,31,REVIEW,REVIEW,Retained in airport totals and reporting denominators,20261218T123526538943Z
+SQLite foreign-key integrity,0,REQUIRED,PASS,All fact roles preserve dimension relationships,20261218T123526538943Z
+passengers: raw-to-fact rows and count,0,REQUIRED,PASS,Exact row and measure retention; no deduplication,20261218T123526538943Z
+landings: raw-to-fact rows and count,0,REQUIRED,PASS,Exact row and measure retention; no deduplication,20261218T123526538943Z
+No missing airport-month values,0,REQUIRED,PASS,Unobserved months are not filled with zero,20261218T123526538943Z
+Independent SQL versus pandas E+D,0,REQUIRED,PASS,Monthly E+D values and index must match exactly,20261218T123526538943Z
+No missing monthly landing totals,0,REQUIRED,PASS,Facts are aggregated independently before joining,20261218T123526538943Z
+Geography reconciles to E+D,0,REQUIRED,PASS,Independent geography grouping matches monthly SQL,20261218T123526538943Z
+Terminal sums reconcile to airport E+D,0,REQUIRED,PASS,Includes Other/Unknown terminal rows,20261218T123526538943Z
+Retrospective landing screen,14,REVIEW,REVIEW,"A heuristic using neighboring future months. Not proof of error, and never a forecasting feature.",20261218T123526538943Z
+Independent PDF component comparisons,0,REQUIRED,PASS,A required component mismatch blocks extracts,20261218T123526538943Z
+DataSF Transit-to-official mapping unresolved,3,REVIEW,REVIEW,Diagnostic matches do not close a semantic definition question,20261218T123526538943Z
+Selected forecast evaluation complete,0,REQUIRED,PASS,All planned selected-model target/origin pairs must succeed,20261218T123526538943Z
+All-candidate forecast fit failures,0,REVIEW,PASS,Failures retain their target rows and are excluded from complete-model eligibility,20261218T123526538943Z
+Forward selected estimates finite,0,REQUIRED,PASS,Valid positive point estimates required,20261218T123526538943Z
+Frozen selection preserved,0,REQUIRED,PASS,No model reselection after test,20261218T123526538943Z
+Forecast fit warnings recorded,0,REVIEW,PASS,"Every fit attempt warning is retained in fit_audit.json, including successful retries",20261218T123526538943Z
+Mix extract unique grain,0,REQUIRED,PASS,Month x terminal x operating source-name/code identity x region x geography,20261218T123526538943Z
+Mix extract reconciles to monthly E+D,0,REQUIRED,PASS,No aggregate fanout from joins,20261218T123526538943Z
+Mix prior-year extract reconciles,0,REQUIRED,PASS,Outer comparison retains exited and newly appearing categories,20261218T123526538943Z
+Airport KPI extract unique grain,0,REQUIRED,PASS,One row per airport observation month,20261218T123526538943Z
