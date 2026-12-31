@@ -24,6 +24,27 @@ International share: 27.9%
 
 Transit is excluded from E+D.
 
+## Forecast Versions
+
+This repository contains two SARIMA backtests. They use the same traffic data and model structure, SARIMA(0,1,1)(0,1,1)12 on log passengers with training data from January 2010. They differ in how they treat the pandemic.
+
+| | Dashboard forecast | Notebook forecast |
+|---|---|---|
+| Pandemic months | March 2020 to February 2022 treated as missing | Kept in the training data |
+| Files | `forecast_backtest.csv`, `forecast_scores.csv` | `forecast_backtests.csv`, `forecast_metrics.csv` |
+| 2025 error, one month ahead | **2.30%** | 5.66% |
+| Seasonal-naive baseline | 4.39% | 4.39% |
+
+Error is WAPE: total absolute error divided by total passengers, over the 12 months of 2025.
+
+The notebook also tests a version that keeps the pandemic months and adds pandemic adjustment terms. The notebook's selection rule chose that version. Its 2025 error was 4.88%, which did not beat the baseline.
+
+**Limits**
+
+- The dashboard result depends on leaving out the pandemic months. With those months included, the same model does worse than the baseline.
+- The advantage is not consistent at longer range. Three months ahead, the dashboard model's error was 3.46% against 4.39% in 2025, but 2.27% against 2.23% for January to August 2026.
+- The notebook does not generate the dashboard forecast. Run `python scripts/reproduce_dashboard_forecast.py` to reproduce it. The script was written on December 31, 2026 from the saved results, and its error rates match them to within 0.01 percentage points.
+
 ## Screenshots
 
 ![Executive Overview](docs/screenshots/executive-overview.png)
@@ -42,7 +63,7 @@ Open `tableau/sfo-fellows.twbx` in Tableau. Extracts are in `extracts/`.
 
 Full end-to-end analysis notebook: [notebooks/SFO_Passenger_Operations_End_to_End.ipynb](notebooks/SFO_Passenger_Operations_End_to_End.ipynb)
 
-The notebook covers data preparation, validation, KPI construction, terminal and segment analysis, and the SARIMA backtest using current reproducible practices for airport operations analytics.
+The notebook covers data preparation, validation, KPI construction, terminal and segment analysis, and its own forecast backtest. The dashboard forecast is a separate version, explained under [Forecast Versions](#forecast-versions).
 
 ## Status
 
